@@ -1,0 +1,7 @@
+package kz.student.library.repository;
+import kz.student.library.entity.Reader;
+import org.springframework.data.jpa.repository.JpaRepository;
+public interface ReaderRepository extends JpaRepository<Reader, Long> {
+    boolean existsByEmail(String email);
+    boolean existsByEmailAndIdNot(String email, Long id);
+}
